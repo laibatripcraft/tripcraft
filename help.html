@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - TripCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="navbar">
+        <div class="logo">✈ tripcraft.pk</div>
+        <div class="nav-links">
+            <a href="travel.html">Home</a>
+            <a href="plan-trip.html">Plan Trip</a>
+            <a href="my-itinerary.html">My Itinerary</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help</a>
+        </div>
+        <button class="profile-btn" onclick="openLogin()">My Account</button>
+    </nav>
+    <section class="results-section">
+        <div class="section-heading"><span>HELP CENTER</span><h2>Need Help?</h2><p>Frequently asked questions</p></div>
+        <div class="results-container">
+            <div class="day-card faq-item"><h3 onclick="toggleFaq(this)" style="cursor:pointer;"> How to create an itinerary❓ </h3><p class="faq-answer" style="display:none;">Go to Plan Trip page, enter your destination, date and budget, then click Generate.</p></div>
+            <div class="day-card faq-item"><h3 onclick="toggleFaq(this)" style="cursor:pointer;"> How is budget calculated❓</h3><p class="faq-answer" style="display:none;">Total Budget is calculated automatically based on your selected days, travelers, preferences and driver.</p></div>
+            <div class="day-card faq-item"><h3 onclick="toggleFaq(this)" style="cursor:pointer;"> How to cancel a booking❓</h3><p class="faq-answer" style="display:none;">Send us a message using the Contact Us form, we will reply within 24 hours.</p></div>
+        </div>
+    </section>
+    <footer><h2>✈ tripcraft.pk</h2><p>Travel smarter. Explore further. Make memories.</p></footer>
+    <div id="loginModal" class="modal" style="display:none;"><div class="modal-content"><span class="close-btn" onclick="closeLogin()">&times;</span><h2>My Account</h2><form id="loginForm"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="generate-btn">Login</button></form></div></div>
+    <div id="signupModal" class="modal" style="display:none;"><div class="modal-content"><span class="close-btn" onclick="closeSignup()">&times;</span><h2>Create Account</h2><form id="signupForm"><input type="text" placeholder="Full Name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="generate-btn">Sign Up</button></form></div></div>
+    <script src="travel.js?v=999"></script>
+</body>
+</html>

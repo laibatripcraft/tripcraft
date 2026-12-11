@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - TripCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="travel.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar - SAME -->
+    <nav class="navbar">
+        <div class="logo">✈ tripcraft.pk</div>
+        <div class="nav-links">
+            <a href="travel.html">Home</a>
+            <a href="plan-trip.html">Plan Trip</a>
+            <a href="my-itinerary.html">My Itinerary</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help</a>
+        </div>
+        <button class="profile-btn" onclick="openLogin()">My Account</button>
+    </nav>
+
+    <!-- Contact Us Section - TUMHARA POORA WALA CODE, KUCH BHI KAM NAHI KIYA -->
+    <section id="contact" class="py-14 px-5 bg-[#f2f7f4]">
+      <div class="max-w-[800px] mx-auto bg-white p-8 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
+        <h2 class="text-center text-[#173e30] text-2xl font-bold mb-2">Contact Us</h2>
+        <p class="text-center text-gray-500 mb-8 text-sm">📧 support@tripcraft.pk.pk &nbsp; | &nbsp; 📞 0300-1234567 &nbsp; | &nbsp; 📍 Lahore, Pakistan</p>
+        <form id="contactForm">
+          <div class="relative group mb-5">
+            <label class="block mb-2 text-[#173e30] font-semibold text-sm">Your Name</label>
+            <input type="text" placeholder="Your Name" required class="w-full p-3.5 rounded-xl border-2 border-[#c7ded2] outline-none text-[15px] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#16865e] hover:shadow-[0_0_25px_rgba(22,134,94,0.55),0_10px_25px_rgba(22,134,94,0.25)] focus:border-[#16865e] focus:shadow-[0_0_35px_rgba(22,134,94,0.65),0_0_0_4px_rgba(22,134,94,0.15)] focus:-translate-y-0.5">
+          </div>
+          <div class="relative group mb-5">
+            <label class="block mb-2 text-[#173e30] font-semibold text-sm">Email</label>
+            <input type="email" placeholder="Email" required class="w-full p-3.5 rounded-xl border-2 border-[#c7ded2] outline-none text-[15px] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#16865e] hover:shadow-[0_0_25px_rgba(22,134,94,0.55),0_10px_25px_rgba(22,134,94,0.25)] focus:border-[#16865e] focus:shadow-[0_0_35px_rgba(22,134,94,0.65),0_0_0_4px_rgba(22,134,94,0.15)] focus:-translate-y-0.5">
+          </div>
+          <div class="relative group mb-5">
+            <label class="block mb-2 text-[#173e30] font-semibold text-sm">Write Your Message...</label>
+            <textarea placeholder="Write Your Message..." required class="w-full p-3.5 rounded-xl border-2 border-[#c7ded2] outline-none text-[15px] bg-white min-h-[110px] transition-all duration-300 hover:-translate-y-1 hover:border-[#16865e] hover:shadow-[0_0_25px_rgba(22,134,94,0.55),0_10px_25px_rgba(22,134,94,0.25)] focus:border-[#16865e] focus:shadow-[0_0_35px_rgba(22,134,94,0.65),0_0_0_4px_rgba(22,134,94,0.15)] focus:-translate-y-0.5"></textarea>
+          </div>
+          <button type="submit" class="w-full p-4 bg-[#173e30] text-white rounded-xl font-bold text-base hover:bg-[#16865e] hover:shadow-[0_0_30px_rgba(22,134,94,0.6)] hover:-translate-y-0.5 transition-all duration-300">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>✈ tripcraft.pk</h2>
+        <p>Travel smarter. Explore further. Make memories.</p>
+        <p>© 2026 Smart Travel Itinerary Planner</p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h2 style="margin-bottom:10px;">My Account</h2>
+            <p style="color:#718078; margin-bottom:20px;">Welcome to tripcraft.pk!</p>
+            <form id="loginForm">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="generate-btn">Login</button>
+            </form>
+           <p style="text-align:center; margin-top:15px; font-size:14px;">New here? <a href="#" onclick="document.getElementById('loginModal').style.display='none'; document.getElementById('signupModal').style.display='flex'; return false;" style="color:#16865e; font-weight:bold;">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeSignup()">&times;</span>
+            <h2 style="margin-bottom:10px;">Create Account</h2>
+            <p style="color:#718078; margin-bottom:20px;">Join tripcraft.pk!</p>
+            <form id="signupForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="generate-btn">Sign Up</button>
+            </form>
+            <p style="text-align:center; margin-top:15px; font-size:14px;">Already have account? <a href="#" onclick="closeSignup(); openLogin(); return false;" style="color:#16865e; font-weight:bold;">Login</a></p>
+        </div>
+    </div>
+    <script src="travel.js?v=999"></script>
+</body>
+</html>

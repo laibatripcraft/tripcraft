@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Trip - TripCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="navbar">
+        <div class="logo">✈ tripcraft.pk</div>
+        <div class="nav-links">
+            <a href="travel.html">Home</a>
+            <a href="plan-trip.html">Plan Trip</a>
+            <a href="my-itinerary.html">My Itinerary</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help</a>
+        </div>
+        <button class="profile-btn" onclick="openLogin()">My Account</button>
+    </nav>
+    <section class="planner-section">
+        <div class="section-heading">
+            <span>SMART TRIP PLANNER</span>
+            <h2>Plan Your Next Adventure</h2>
+            <p>Enter your travel details to create your personalized itinerary.</p>
+        </div>
+        <div class="planner-card">
+            <form id="travelForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <select id="destination" required>
+                            <option value="">Select Destination</option>
+                            <option value="Hunza">Hunza [Eagle's Nest Hotel, Karimabad]</option>
+                            <option value="Naran Kaghan">Naran Kaghan [Hotel One, Main Bazar]</option>
+                            <option value="Kashmir">Kashmir [Neelum view Hotel, Muzaffarabad]</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure City</label>
+                        <select id="departure">
+                            <option value="Lahore">Lahore</option>
+                            <option value="Sialkot">Sialkot</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Start Date</label><input type="date" id="startDate" required></div>
+                    <div class="form-group">
+                        <label>Number of Days</label>
+                        <select id="days" required>
+                            <option value="1">1 Day</option><option value="2">2 Days</option><option value="3" selected>3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Number of Travelers</label><input type="number" id="travelers" min="1" value="2" required></div>
+                    <div class="form-group"><label>Travel Budget (PKR)</label><input type="number" id="budget" placeholder="Estimated budget will appear here" min="1" readonly><div id="totalShow">Total Estimated Budget: Rs. 0</div></div>
+                    <div class="form-group">
+                        <label>Need Transport?</label>
+                        <select id="needTransport">
+                            <option value="bus">Yes, Bus Driver Required</option>
+                            <option value="car">Yes, Private Car Required</option>
+                            <option value="agency">Yes, Travel Agency Package Required</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Driver / Agency</label>
+                        <select id="driverSelect">
+                            <option value="5000">Ahmed - Bus Driver</option>
+                            <option value="15000">Ali - Private Car</option>
+                            <option value="25000">Smart Trip Agency - Full Package</option>
+                        </select>
+                        <div style="display:flex; gap:8px; margin-top:8px;">
+                            <button type="button" onclick="alert('Calling driver...')" style="flex:1; background:#16865e; color:white; border:none; padding:8px; border-radius:8px;">📞 Call Driver</button>
+                            <button type="button" onclick="alert('Opening WhatsApp...')" style="flex:1; background:white; color:#16865e; border:2px solid #16865e; padding:8px; border-radius:8px;">💬 WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Travel Preferences</label>
+                        <div class="preferences">
+                            <label><input type="checkbox" class="pref" value="Adventure" data-price="3000"> Adventure</label>
+                            <label><input type="checkbox" class="pref" value="Nature" data-price="2000"> Nature</label>
+                            <label><input type="checkbox" class="pref" value="Historical" data-price="1500"> Historical Places</label>
+                            <label><input type="checkbox" class="pref" value="Food" data-price="1000"> Food</label>
+                            <label><input type="checkbox" class="pref" value="Shopping" data-price="2500"> Shopping</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="generate-btn">✨ Generate Smart Itinerary</button>
+                <button type="button" onclick="clearTrip()" class="clear-btn">Clear - Create New Trip</button>
+            </form>
+        </div>
+        <div id="results" class="results-container" style="margin-top:20px;"></div>
+    </section>
+    <footer><h2>✈ tripcraft.pk</h2><p>Travel smarter. Explore further. Make memories.</p></footer>
+    <div id="loginModal" class="modal" style="display:none;"><div class="modal-content"><span class="close-btn" onclick="closeLogin()">&times;</span><h2>My Account</h2><form id="loginForm"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="generate-btn">Login</button></form></div></div>
+    <div id="signupModal" class="modal" style="display:none;"><div class="modal-content"><span class="close-btn" onclick="closeSignup()">&times;</span><h2>Create Account</h2><form id="signupForm"><input type="text" placeholder="Full Name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="generate-btn">Sign Up</button></form></div></div>
+    <script src="travel.js?v=999"></script>
+</body>
+</html>

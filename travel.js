@@ -176,16 +176,12 @@ function calculateBudget() {
   let destination = document.getElementById('destination') ? document.getElementById('destination').value : "";
   let departure = document.getElementById('departure') ? document.getElementById('departure').value : "";
   let startDate = document.getElementById('startDate') ? document.getElementById('startDate').value : "";
-
-  // 1. Destination ke hisab se per day rate - Hunza sab se door, is liye mehnga
   let destRates = {
     "Hunza": 3500,
     "Naran Kaghan": 2500,
     "Kashmir": 2800
   };
   let basePerDay = destRates[destination] || 2000;
-
-  // 2. Departure -> Destination route ka transport kharcha
   let routeKey = departure + "-" + destination;
    let routeCosts = {
     "Lahore-Hunza": 18000,
@@ -200,7 +196,6 @@ function calculateBudget() {
   };
   let routeCost = routeCosts[routeKey] || 8000;
   if (needTransport === 'no') routeCost = 0;
-
   let prefTotal = 0;
   let selectedPrefs = [];
   document.querySelectorAll('.pref:checked').forEach(function(p){
@@ -240,7 +235,6 @@ function clearTrip() {
 
 // Initialize after DOM is loaded
 document.addEventListener("DOMContentLoaded", function(){
-
   let saved = localStorage.getItem('myTrip');
   if(saved){
     try {
@@ -305,7 +299,9 @@ document.addEventListener("DOMContentLoaded", function(){
       placesHTML += `</div>`;
       results.innerHTML = `<div class="trip-summary"><h3>✈ ${departure} → ${destination}</h3><div class="trip-details"><span>📅 Date: ${startDate}</span><span>🕒 Days: ${days}</span><span>👥 Travelers: ${travelers}</span><span>💰 Budget: ${budget} PKR</span></div><p style="margin-top:15px;">Interests: ${interests.join(", ") || "All"} | Transport: ${needTransport} | Driver: ${driverText}</p></div>${placesHTML}<div class="budget-card"><h3>Budget Breakdown</h3><p>Total Budget: ${budget} PKR | Per Day: ${Math.round(budget / days)} PKR | Per Person: ${Math.round(budget / travelers)} PKR</p><p style="margin-top:8px; font-size:13px;">Driver: ${driverText}</p><button class="save-btn" onclick="saveTrip()">Save Itinerary</button>
 <button onclick="goToBooking()" style="background:#25D366;color:#fff;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-left:10px">📱 Booking Now</button> </div>`;
-      document.getElementById("itinerary").scrollIntoView({ behavior: "smooth" });
+      // FIXED: pehle #itinerary pe scroll karta tha jo ab plan-trip.html me nahi hai, ab #results pe karega
+      const resBox = document.getElementById("results") || document.getElementById("itinerary");
+      if(resBox) resBox.scrollIntoView({ behavior: "smooth" });
     });
   }
 
@@ -362,14 +358,40 @@ if (data.success) {
     });
   }
 
-  // Contact form
+  // Contact form - FIXED: Book Now wala msg + Thank You wala FULL box!
   const contactForm = document.getElementById("contactForm");
   if(contactForm){
+    // Agar Book Now se aaye ho to msg pehle se bhar do!
+    const params = new URLSearchParams(window.location.search);
+    const bookMsg = params.get('msg');
+    if(bookMsg){
+        const box = contactForm.querySelector('textarea');
+        if(box){
+            box.value = decodeURIComponent(bookMsg);
+            box.style.border = "2px solid #16865e";
+            box.style.boxShadow = "0 0 25px rgba(22,134,94,0.55)";
+        }
+    }
     contactForm.addEventListener("submit", function(e) {
       e.preventDefault();
-      let success = document.getElementById("contactSuccess");
-      if (success) { success.style.display = "block"; } else { alert("Message Sent! We will reply within 24 hours."); }
-      this.reset();
+      const nameInput = contactForm.querySelector('input[type="text"]');
+      const emailInput = contactForm.querySelector('input[type="email"]');
+      const msgBox = contactForm.querySelector('textarea');
+      const name = nameInput ? nameInput.value : "Friend";
+      const email = emailInput ? emailInput.value : "";
+      const message = msgBox ? msgBox.value : "";
+      // Pura form hata ke Thank You dikha do!
+      contactForm.innerHTML = `
+        <div style="text-align:center; padding:20px 10px;">
+            <div style="font-size:60px;">✅</div>
+            <h3 style="color:#173e30; font-size:24px; font-weight:bold; margin:15px 0 10px;">Thank You, ${name}!</h3>
+            <p style="color:#555; font-size:15px; line-height:1.6;">Your message has been sent successfully! 🎉<br>
+            We have received your message from <b>${email}</b><br>
+            Our team will contact you within <b>24 hours</b>.</p>
+            <p style="background:#f2f7f4; padding:12px; border-radius:10px; margin-top:20px; font-size:14px; color:#173e30; text-align:left;"><b>Your Message:</b><br>${message}</p>
+            <button onclick="window.location.reload()" style="margin-top:20px; padding:12px 25px; background:#16865e; color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">Send Another Message</button>
+        </div>
+      `;
     });
   }
 
@@ -408,7 +430,6 @@ async function saveTrip(){
     interests: []
   };
   document.querySelectorAll('input[name="interest"]:checked').forEach((box) => { data.interests.push(box.value); });
-
   let res = await fetch("save-trip.php", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -417,25 +438,14 @@ async function saveTrip(){
   let result = await res.json();
   alert(result.message);
 }
-// Booking button -> Contact Us pe le jao - ENGLISH MESSAGE
+// Booking button -> Contact Us PAGE pe le jao - MULTI PAGE FIX! ENGLISH MESSAGE
 function goToBooking(){
-  let dest = document.getElementById("destination").value;
-  let dep = document.getElementById("departure").value;
-  let days = document.getElementById("days").value;
-  let travelers = document.getElementById("travelers").value;
-  let budget = document.getElementById("budget").value;
-
+  let dest = document.getElementById("destination") ? document.getElementById("destination").value : "Hunza";
+  let dep = document.getElementById("departure") ? document.getElementById("departure").value : "Lahore";
+  let days = document.getElementById("days") ? document.getElementById("days").value : "3";
+  let travelers = document.getElementById("travelers") ? document.getElementById("travelers").value : "2";
+  let budget = document.getElementById("budget") ? document.getElementById("budget").value : "";
   let msg = "Hello! I want to BOOK a trip from " + dep + " to " + dest + ". Days: " + days + ", Travelers: " + travelers + ", Budget: " + budget + " PKR. Please contact me for booking confirmation. Thank you!";
-
-  // Contact wale form me message pehle se bhar do
-  let contactMsg = document.getElementById("contactMessage") || document.querySelector("#contactForm textarea") || document.querySelector("#contactForm input[name='message']");
-  if(contactMsg) contactMsg.value = msg;
-
-  // Contact Us wale section pe scroll kar do
-  let contactSection = document.getElementById("contact") || document.getElementById("contactForm");
-  if(contactSection){
-    contactSection.scrollIntoView({ behavior: "smooth" });
-  } else {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
-  }
+  // Ab scroll nahi, DIRECT contact.html page kholega + msg leke jayega!
+  window.location.href = "contact.html?msg=" + encodeURIComponent(msg);
 }

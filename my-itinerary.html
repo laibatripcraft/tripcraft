@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Itinerary - TripCraft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="navbar">
+        <div class="logo">✈ tripcraft.pk</div>
+        <div class="nav-links">
+            <a href="travel.html">Home</a>
+            <a href="plan-trip.html">Plan Trip</a>
+            <a href="my-itinerary.html">My Itinerary</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help</a>
+        </div>
+        <button class="profile-btn" onclick="openLogin()">My Account</button>
+    </nav>
+    <section class="results-section">
+        <div class="section-heading"><span>YOUR TRAVEL PLAN</span><h2>Your Personalized Itinerary</h2><p>Your travel schedule will appear here.</p></div>
+        <div id="results" class="results-container">
+            <div class="empty-state"><div class="empty-icon">🧳</div><h3>No itinerary generated yet</h3><p>Go to Plan Trip to create one. <a href="plan-trip.html" style="color:#16865e; font-weight:bold;">Plan Now →</a></p></div>
+        </div>
+    </section>
+    <footer><h2>✈ tripcraft.pk</h2><p>Travel smarter. Explore further. Make memories.</p></footer>
+    <div id="loginModal" class="modal" style="display:none;"><div class="modal-content"><span class="close-btn" onclick="closeLogin()">&times;</span><h2>My Account</h2><form id="loginForm"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="generate-btn">Login</button></form></div></div>
+    <div id="signupModal" class="modal" style="display:none;"><div class="modal-content"><span class="close-btn" onclick="closeSignup()">&times;</span><h2>Create Account</h2><form id="signupForm"><input type="text" placeholder="Full Name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="generate-btn">Sign Up</button></form></div></div>
+    <script src="travel.js?v=999"></script>
+</body>
+</html>

@@ -3,199 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tripcraft-Smart Travel Planner</title>
+    <title>TripCraft - Smart Travel Planner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="travel.css">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* LOOP WALI PICS - SIRF HOME PAGE KE LIYE */
+        .loop-wrap{ overflow:hidden; padding:20px 0; background:#fff; }
+        .loop-title{ text-align:center; font-size:22px; font-weight:800; color:#173e30; margin-bottom:5px; }
+        .loop-sub{ text-align:center; color:#777; font-size:14px; margin-bottom:20px; }
+        .loop-track{ display:flex; gap:18px; width:max-content; animation: loopMove 25s linear infinite; }
+        .loop-wrap:hover .loop-track{ animation-play-state:paused; }
+        @keyframes loopMove{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+        .loop-card{ width:260px; flex-shrink:0; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,0.08); border:1px solid #eee; }
+        .loop-card img{ width:100%; height:170px; object-fit:cover; }
+        .loop-card h4{ padding:12px 12px 2px; font-size:15px; font-weight:700; color:#173e30; }
+        .loop-card p{ padding:0 12px 14px; font-size:13px; color:#777; }
+        .tag{ display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:20px; margin:10px 0 0 12px; }
+        .tag-nature{ background:#e6f7ee; color:#16865e; }
+        .tag-history{ background:#fff3e0; color:#e67e22; }
+        .tag-food{ background:#ffeef0; color:#e63946; }
+        /* Footer neeche rahe - page lamba lage */
+        body{ display:flex; flex-direction:column; min-height:100vh; }
+        footer{ margin-top:auto; }
+    </style>
 </head>
 <body class="bg-gray-50">
-
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">✈ tripcraft.pk</div>
         <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#planner">Plan Trip</a>
-            <a href="#itinerary">My Itinerary</a>
-            <a href="#contact">Contact Us</a>
-            <a href="#help">Help</a>
+            <a href="travel.html">Home</a>
+            <a href="plan-trip.html">Plan Trip</a>
+            <a href="my-itinerary.html">My Itinerary</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help</a>
         </div>
         <button class="profile-btn" onclick="openLogin()">My Account</button>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+    <!-- HERO - SAME -->
+    <section class="hero">
         <div class="hero-content">
             <span class="hero-tag">YOUR PERSONAL TRAVEL ASSISTANT</span>
             <h1>Explore the World.<br><span>Plan Smarter.</span></h1>
             <p>Create your perfect travel itinerary with smart recommendations, budget planning and personalized activities.</p>
-            <a href="#planner" class="primary-btn">Start Planning →</a>
+            <a href="plan-trip.html" class="primary-btn">Start Planning →</a>
         </div>
     </section>
 
-    <!-- Planner Section -->
-    <section id="planner" class="planner-section">
-        <div class="section-heading">
-            <span>SMART TRIP PLANNER</span>
-            <h2>Plan Your Next Adventure</h2>
-            <p>Enter your travel details to create your personalized itinerary.</p>
-        </div>
-        <div class="planner-card">
-            <form id="travelForm">
-                <div class="form-grid">
-                 <div class="form-group">
-    <label>Destination</label>
-    <select id="destination" required>
-        <option value="">Select Destination</option>
-        <option value="Hunza">Hunza[Eagle's Nest Hotel,Karimabad]</option>
-        <option value="Naran Kaghan">Naran Kaghan[Hotel One,Main Bazar]</option>
-        <option value="Kashmir">Kashmir[Neelum view Hotel,Muzaffrabad]</option>
-    </select>
-</div>
-<div class="form-group">
-                        <!-- Departure City - Sirf Lahore aur Sialkot -->
-<label>Departure City</label>
-<select id="departure">
-  <option value="Lahore">Lahore</option>
-  <option value="Sialkot">Sialkot</option>
-</select>
-                   
-                    </div>
-                    <div class="form-group">
-                        <label>Start Date</label>
-                        <input type="date" id="startDate" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Number of Days</label>
-                        <select id="days" required>
-  <option value="1">1 Day</option>
-  <option value="2">2 Days</option>
-  <option value="3" selected>3 Days</option>
-  <option value="4">4 Days</option>
-  <option value="5">5 Days</option>
-  <option value="6">6 Days</option>
-  <option value="7">7 Days</option>
-</select>
-                    </div>
-                    <div class="form-group">
-                        <label>Number of Travelers</label>
-                        <input type="number" id="travelers" min="1" value="2" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Travel Budget (PKR)</label>
-                        <input type="number" id="budget" placeholder="Estimated budget will appear here" min="1" readonly>
-                        <div id="totalShow">Total Estimated Budget: Rs. 0</div>
-                    </div>
-
-                    <!-- DRIVER CONNECTION - INSIDE PLANNER -->
-                    <div class="form-group">
-                        <label>Need Transport?</label>
-                        <select id="needTransport">
-                            <option value="bus">Yes, Bus Driver Required</option>
-                            <option value="car">Yes, Private Car Required</option>
-                            <option value="agency">Yes, Travel Agency Package Required</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Select Driver / Agency</label>
-                        <select id="driverSelect">                           
-                            <option value="5000">Ahmed - Bus Driver</option>
-                            <option value="15000">Ali - Private Car</option>
-                            <option value="25000">Smart Trip Agency - Full Package</option>
-                        </select>
-                        <div style="display:flex; gap:8px; margin-top:8px;">
-                            <button type="button" onclick="alert('Calling driver...')" style="flex:1; background:#16865e; color:white; border:none; padding:8px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📞 Call Driver</button>
-                            <button type="button" onclick="alert('Opening WhatsApp...')" style="flex:1; background:white; color:#16865e; border:2px solid #16865e; padding:8px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">💬 WhatsApp</button>
-                        </div>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label>Travel Preferences</label>
-                        <div class="preferences">
-                            <label><input type="checkbox" class="pref" name="interest" value="Adventure" data-price="3000"> Adventure</label>
-                            <label><input type="checkbox" class="pref" name="interest" value="Nature" data-price="2000"> Nature</label>
-                            <label><input type="checkbox" class="pref" name="interest" value="Historical" data-price="1500"> Historical Places</label>
-                            <label><input type="checkbox" class="pref" name="interest" value="Food" data-price="1000"> Food</label>
-                            <label><input type="checkbox" class="pref" name="interest" value="Shopping" data-price="2500"> Shopping</label>
-                        </div>
-                    </div>
-                </div>
-                <button type="submit" class="generate-btn">✨ Generate Smart Itinerary</button>
-                <button type="button" onclick="clearTrip()" class="clear-btn">Clear - Create New Trip</button>
-            </form>
+    <!-- LOOP WALI PICS - START PLANNING KE NEECHE -->
+    <section class="loop-wrap">
+        <h2 class="loop-title">✨ Explore Beautiful Places</h2>
+        <p class="loop-sub">Nature • Historical • Food -everything in one place!</p>
+        <div class="loop-track">
+            <!-- SET 1 -->
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500"><span class="tag tag-nature">🌿 NATURE</span><h4>Attabad Lake - Hunza</h4><p>Crystal blue water & mountains</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500"><span class="tag tag-nature">🌿 NATURE</span><h4>Lake Saif-ul-Malook</h4><p>Most beautiful lake of Naran</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500"><span class="tag tag-nature">🌿 NATURE</span><h4>Neelum Valley - Kashmir</h4><p>Green valley & river view</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=500"><span class="tag tag-historical">🏛️ HISTORICAL</span><h4>Baltit Fort - Hunza</h4><p>700 years old royal fort</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500"><span class="tag tag-history">🏛️ HISTORICAL</span><h4>Altit Fort - Hunza</h4><p>Ancient history & culture</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=500"><span class="tag tag-history">🏛️ HISTORICAL</span><h4>Sharda Temple - Kashmir</h4><p>Old university & temple</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500"><span class="tag tag-food">🍔 FOOD</span><h4>Chapshuro - Hunza Dish</h4><p>Famous local dish of Hunza</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500"><span class="tag tag-food">🍔 FOOD</span><h4>Trout Fish - Naran</h4><p>Most famous fish of Naran</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500"><span class="tag tag-food">🍔 FOOD</span><h4>Kashmiri Chai</h4><p>Pink tea with dry fruits</p></div>
+            <!-- SET 2 - SAME DOBARA, TAAKE LOOP LAGE! -->
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500"><span class="tag tag-nature">🌿 NATURE</span><h4>Attabad Lake - Hunza</h4><p>Crystal blue water & mountains</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500"><span class="tag tag-nature">🌿 NATURE</span><h4>Lake Saif-ul-Malook</h4><p>Most beautiful lake of Naran</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500"><span class="tag tag-nature">🌿 NATURE</span><h4>Neelum Valley - Kashmir</h4><p>Green valley & river view</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=500"><span class="tag tag-historical">🏛️ HISTORICAL</span><h4>Baltit Fort - Hunza</h4><p>700 years old royal fort</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500"><span class="tag tag-history">🏛️ HISTORICAL</span><h4>Altit Fort - Hunza</h4><p>Ancient history & culture</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=500"><span class="tag tag-history">🏛️ HISTORICAL</span><h4>Sharda Temple - Kashmir</h4><p>Old university & temple</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500"><span class="tag tag-food">🍔 FOOD</span><h4>Chapshuro - Hunza Dish</h4><p>Famous local dish of Hunza</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500"><span class="tag tag-food">🍔 FOOD</span><h4>Trout Fish - Naran</h4><p>Most famous fish of Naran</p></div>
+            <div class="loop-card"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500"><span class="tag tag-food">🍔 FOOD</span><h4>Kashmiri Chai</h4><p>Pink tea with dry fruits</p></div>
         </div>
     </section>
 
-    <!-- Results Section -->
-    <section id="itinerary" class="results-section">
-        <div class="section-heading">
-            <span>YOUR TRAVEL PLAN</span>
-            <h2>Your Personalized Itinerary</h2>
-            <p>Your travel schedule will appear here.</p>
-        </div>
-        <div id="results" class="results-container">
-            <div class="empty-state">
-                <div class="empty-icon">🧳</div>
-                <h3>No itinerary generated yet</h3>
-                <p>Fill in your travel details above to get started.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Us Section -->
-    <section id="contact" class="py-14 px-5 bg-[#f2f7f4]">
-      <div class="max-w-[800px] mx-auto bg-white p-8 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
-        <h2 class="text-center text-[#173e30] text-2xl font-bold mb-2">Contact Us</h2>
-        <p class="text-center text-gray-500 mb-8 text-sm">📧 support@tripcraft.pk.pk &nbsp; | &nbsp; 📞 0300-1234567 &nbsp; | &nbsp; 📍 Lahore, Pakistan</p>
-        <form id="contactForm">
-          <div class="relative group mb-5">
-            <label class="block mb-2 text-[#173e30] font-semibold text-sm">Your Name</label>
-            <input type="text" placeholder="Your Name" required class="w-full p-3.5 rounded-xl border-2 border-[#c7ded2] outline-none text-[15px] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#16865e] hover:shadow-[0_0_25px_rgba(22,134,94,0.55),0_10px_25px_rgba(22,134,94,0.25)] focus:border-[#16865e] focus:shadow-[0_0_35px_rgba(22,134,94,0.65),0_0_0_4px_rgba(22,134,94,0.15)] focus:-translate-y-0.5">
-          </div>
-          <div class="relative group mb-5">
-            <label class="block mb-2 text-[#173e30] font-semibold text-sm">Email</label>
-            <input type="email" placeholder="Email" required class="w-full p-3.5 rounded-xl border-2 border-[#c7ded2] outline-none text-[15px] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#16865e] hover:shadow-[0_0_25px_rgba(22,134,94,0.55),0_10px_25px_rgba(22,134,94,0.25)] focus:border-[#16865e] focus:shadow-[0_0_35px_rgba(22,134,94,0.65),0_0_0_4px_rgba(22,134,94,0.15)] focus:-translate-y-0.5">
-          </div>
-          <div class="relative group mb-5">
-            <label class="block mb-2 text-[#173e30] font-semibold text-sm">Write Your Message...</label>
-            <textarea placeholder="Write Your Message..." required class="w-full p-3.5 rounded-xl border-2 border-[#c7ded2] outline-none text-[15px] bg-white min-h-[110px] transition-all duration-300 hover:-translate-y-1 hover:border-[#16865e] hover:shadow-[0_0_25px_rgba(22,134,94,0.55),0_10px_25px_rgba(22,134,94,0.25)] focus:border-[#16865e] focus:shadow-[0_0_35px_rgba(22,134,94,0.65),0_0_0_4px_rgba(22,134,94,0.15)] focus:-translate-y-0.5"></textarea>
-          </div>
-          <button type="submit" class="w-full p-4 bg-[#173e30] text-white rounded-xl font-bold text-base hover:bg-[#16865e] hover:shadow-[0_0_30px_rgba(22,134,94,0.6)] hover:-translate-y-0.5 transition-all duration-300">Send Message</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Help Section -->
-    <section id="help" class="results-section">
-        <div class="section-heading">
-            <span>HELP CENTER</span>
-            <h2>Need Help?</h2>
-            <p>Frequently asked questions</p>
-        </div>
-        <div class="results-container">
-            <div class="day-card faq-item">
-                <h3 onclick="toggleFaq(this)" style="cursor:pointer;"> How to create an itinerary❓ </h3>
-                <p class="faq-answer" style="display:none;">Go to Plan Trip section, enter your destination, date and budget, then click Generate.</p>
-            </div>
-            <div class="day-card faq-item">
-                <h3 onclick="toggleFaq(this)" style="cursor:pointer;"> How is budget calculated❓</h3>
-                <p class="faq-answer" style="display:none;">Total Budget is calculated automatically based on your selected days, travelers, preferences and driver. Just like Add To Cart!</p>
-            </div>
-            <div class="day-card faq-item">
-                <h3 onclick="toggleFaq(this)" style="cursor:pointer;"> How to cancel a booking❓</h3>
-                <p class="faq-answer" style="display:none;">Send us a message using the Contact Us form, we will reply within 24 hours.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
         <h2>✈ tripcraft.pk</h2>
         <p>Travel smarter. Explore further. Make memories.</p>
         <p>© 2026 Smart Travel Itinerary Planner</p>
     </footer>
 
-    <!-- Login Modal -->
     <div id="loginModal" class="modal" style="display:none;">
         <div class="modal-content">
             <span class="close-btn" onclick="closeLogin()">&times;</span>
@@ -206,11 +95,9 @@
                 <input type="password" placeholder="Password" required>
                 <button type="submit" class="generate-btn">Login</button>
             </form>
-           <p style="text-align:center; margin-top:15px; font-size:14px;">New here? <a href="#" onclick="document.getElementById('loginModal').style.display='none'; document.getElementById('signupModal').style.display='flex'; return false;" style="color:#16865e; font-weight:bold;">Sign Up</a></p>
+            <p style="text-align:center; margin-top:15px; font-size:14px;">New here? <a href="#" onclick="document.getElementById('loginModal').style.display='none'; document.getElementById('signupModal').style.display='flex'; return false;" style="color:#16865e; font-weight:bold;">Sign Up</a></p>
         </div>
     </div>
-
-    <!-- Signup Modal - SIRF YE NAYA ADD KIYA HAI -->
     <div id="signupModal" class="modal" style="display:none;">
         <div class="modal-content">
             <span class="close-btn" onclick="closeSignup()">&times;</span>
